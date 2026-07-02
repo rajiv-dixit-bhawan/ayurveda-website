@@ -1,0 +1,163 @@
+"use client";
+
+import Image from "next/image";
+import ScrollReveal from "@/components/ui/ScrollReveal";
+import { StaggerContainer } from "@/components/ui/AnimatedCounter";
+import { getWhatsAppUrl } from "@/lib/constants";
+
+export default function Hero() {
+  return (
+    <section
+      id="hero"
+      className="min-h-screen md:min-h-[85vh] flex items-center pt-24 pb-12 md:pb-0"
+      style={{ background: "var(--gradient-hero)" }}
+    >
+      <div className="container-main">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-center">
+          {/* Left — Text (60%) */}
+          <div className="md:col-span-3 space-y-6">
+            <ScrollReveal>
+              <p className="eyebrow">✨ Ayurvedic Wellness · Since 1990</p>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.1}>
+              <h1
+                className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[56px] font-bold leading-[1.15]"
+                style={{ color: "var(--charcoal)" }}
+              >
+                Swargiya Rajiv Dixit Ji
+                <br />
+                Ke Vicharon Se Prerit
+              </h1>
+            </ScrollReveal>
+
+            <ScrollReveal delay={0.2}>
+              <p
+                className="text-base md:text-lg max-w-lg leading-relaxed"
+                style={{ color: "var(--warm-gray)" }}
+              >
+                Premium Ayurvedic Wellness Guidance Since 1990 — shuddh
+                jadi-bootiyon se bana, ghar par cash on delivery.
+              </p>
+            </ScrollReveal>
+
+            {/* Trust Strip */}
+            <ScrollReveal delay={0.3}>
+              <StaggerContainer className="grid grid-cols-2 md:flex md:flex-wrap gap-3 md:gap-4">
+                {[
+                  { icon: "🌿", text: "100% Ayurvedic" },
+                  { icon: "💵", text: "Cash On Delivery" },
+                  { icon: "🔒", text: "Discreet Packaging" },
+                  { icon: "⭐", text: "Grahakon Ka Bharosa" },
+                ].map((item) => (
+                  <div
+                    key={item.text}
+                    className="flex items-center gap-2 text-sm font-medium"
+                    style={{ color: "var(--forest-green)" }}
+                  >
+                    <span className="text-lg">{item.icon}</span>
+                    {item.text}
+                  </div>
+                ))}
+              </StaggerContainer>
+            </ScrollReveal>
+
+            {/* Price Block */}
+            <ScrollReveal delay={0.4}>
+              <div className="flex items-end gap-3 flex-wrap">
+                <span
+                  className="text-lg line-through"
+                  style={{ color: "var(--warm-gray)" }}
+                >
+                  MRP ₹3,490
+                </span>
+                <span className="font-heading text-4xl md:text-5xl font-bold text-shimmer">
+                  ₹2,490
+                </span>
+                <span
+                  className="text-sm font-semibold px-3 py-1 rounded-full"
+                  style={{
+                    background: "var(--forest-light)",
+                    color: "var(--white)",
+                  }}
+                >
+                  Save ₹1,000
+                </span>
+              </div>
+              <p
+                className="text-sm font-semibold mt-2"
+                style={{ color: "var(--maroon-deep)" }}
+              >
+                ⚡ Aaj ka Special Offer — Sirf seemit stock available
+              </p>
+            </ScrollReveal>
+
+            {/* CTA Group */}
+            <ScrollReveal delay={0.5}>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={getWhatsAppUrl("hero")}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-whatsapp animate-pulse-glow text-center"
+                  id="hero-whatsapp-cta"
+                >
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                  >
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                  </svg>
+                  WhatsApp Par Muft Salah Lein
+                </a>
+                <a href="#order-form" className="btn-outline text-center">
+                  📦 Abhi Order Karein ↓
+                </a>
+              </div>
+              <p
+                className="text-xs mt-3 flex flex-wrap gap-3"
+                style={{ color: "var(--warm-gray)" }}
+              >
+                <span>✓ No obligation</span>
+                <span>✓ 100% private</span>
+                <span>✓ Reply within 5 min</span>
+              </p>
+            </ScrollReveal>
+          </div>
+
+          {/* Right — Product Image (40%) */}
+          <div className="md:col-span-2 flex justify-center relative">
+            {/* Golden glow circle */}
+            <div
+              className="absolute inset-0 m-auto w-64 h-64 md:w-80 md:h-80 rounded-full blur-3xl opacity-40"
+              style={{ background: "var(--gradient-cta-glow)" }}
+            />
+
+            {/* Sparkle particles */}
+            <div className="absolute inset-0">
+              <div className="sparkle" />
+              <div className="sparkle" />
+              <div className="sparkle" />
+              <div className="sparkle" />
+            </div>
+
+            <ScrollReveal delay={0.3} direction="scale">
+              <div className="relative animate-float">
+                <Image
+                  src="/images/product-hero.png"
+                  alt="Maha Rasendra Chudamani — Premium Ayurvedic Formulation"
+                  width={400}
+                  height={500}
+                  className="relative z-10 drop-shadow-2xl"
+                  priority
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

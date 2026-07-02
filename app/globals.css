@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+:root {
+  /* Color Palette */
+  --gold-primary: #C97B2E;
+  --gold-light: #E8A94E;
+  --gold-shimmer: #F5D590;
+  --cream-bg: #FBF6EE;
+  --cream-dark: #F0E6D3;
+  --forest-green: #2F4F3A;
+  --forest-light: #4A7C5C;
+  --maroon-deep: #7A2E2E;
+  --charcoal: #1A1A1A;
+  --warm-gray: #6B5E50;
+  --white: #FFFFFF;
+  --overlay-dark: rgba(26, 26, 26, 0.85);
+  --whatsapp-green: #25D366;
+
+  /* Gradients */
+  --gradient-gold: linear-gradient(135deg, #C97B2E 0%, #E8A94E 50%, #F5D590 100%);
+  --gradient-hero: linear-gradient(180deg, #FBF6EE 0%, #F0E6D3 100%);
+  --gradient-section-alt: linear-gradient(180deg, #2F4F3A 0%, #1A3A28 100%);
+  --gradient-cta-glow: radial-gradient(circle, rgba(201, 123, 46, 0.3) 0%, transparent 70%);
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-section: 80px;
+  --space-section-lg: 120px;
+  --container-max: 1200px;
+  --container-padding: 20px;
+  --container-padding-lg: 40px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(26, 26, 26, 0.06);
+  --shadow-md: 0 4px 12px rgba(26, 26, 26, 0.08);
+  --shadow-lg: 0 8px 30px rgba(26, 26, 26, 0.12);
+  --shadow-xl: 0 16px 50px rgba(26, 26, 26, 0.16);
+  --shadow-gold: 0 4px 20px rgba(201, 123, 46, 0.25);
+  --shadow-cta: 0 6px 25px rgba(201, 123, 46, 0.35);
+  --shadow-cta-hover: 0 8px 35px rgba(201, 123, 46, 0.45);
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream-bg);
+  color: var(--charcoal);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Typography utilities */
+.font-heading {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-hindi {
+  font-family: var(--font-noto-devanagari), 'Noto Sans Devanagari', sans-serif;
+}
+
+/* Eyebrow text */
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .eyebrow {
+    font-size: 14px;
+  }
+}
+
+/* Container */
+.container-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+@media (min-width: 1024px) {
+  .container-main {
+    padding-left: var(--container-padding-lg);
+    padding-right: var(--container-padding-lg);
+  }
+}
+
+/* Section spacing */
+.section-padding {
+  padding-top: var(--space-section);
+  padding-bottom: var(--space-section);
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding-top: var(--space-section-lg);
+    padding-bottom: var(--space-section-lg);
+  }
+}
+
+/* Gold shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.text-shimmer {
+  background: linear-gradient(90deg, var(--gold-primary) 0%, var(--gold-shimmer) 50%, var(--gold-primary) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Pulse glow */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(201, 123, 46, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(201, 123, 46, 0);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+/* Sparkle particles */
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0); }
+  50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold-shimmer);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 70%; right: 15%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { bottom: 20%; left: 30%; animation-delay: 1s; }
+.sparkle:nth-child(4) { top: 40%; right: 5%; animation-delay: 1.5s; }
+
+/* Counter number animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Button styles */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--gold-primary);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: var(--shadow-cta);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn-primary:hover {
+  background: var(--gold-light);
+  box-shadow: var(--shadow-cta-hover);
+  transform: translateY(-2px);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--whatsapp-green);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn-whatsapp:hover {
+  background: #20bd5a;
+  box-shadow: 0 6px 25px rgba(37, 211, 102, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-whatsapp:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--gold-primary);
+  font-weight: 700;
+  font-size: 16px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--gold-primary);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.btn-outline:hover {
+  background: var(--gold-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-cta);
+  transform: translateY(-2px);
+}
+
+/* Glassmorphic header */
+.glass-header {
+  background: rgba(251, 246, 238, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(201, 123, 46, 0.1);
+}
+
+/* Card styles */
+.card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+
+.card-gold {
+  border: 2px solid var(--gold-primary);
+  box-shadow: var(--shadow-gold);
+}
+
+.card-gold:hover {
+  box-shadow: var(--shadow-cta);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+/* Selection color */
+::selection {
+  background: rgba(201, 123, 46, 0.2);
+  color: var(--charcoal);
+}
+
+/* Accordion transition */
+.accordion-content {
+  overflow: hidden;
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .animate-float,
+  .animate-pulse-glow,
+  .text-shimmer {
+    animation: none !important;
+  }
+}
+
+/* Mandala pattern for Hindi section */
+.mandala-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23C97B2E' stroke-width='0.3' opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='14'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+}
