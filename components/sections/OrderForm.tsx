@@ -15,6 +15,8 @@ export default function OrderForm() {
     age: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = () => {
@@ -27,14 +29,44 @@ export default function OrderForm() {
     return Object.keys(errs).length === 0;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const selectedPrice = PRICING[selectedPack].price;
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setSubmitError("");
+    
     if (validate()) {
-      setSubmitted(true);
+      setIsSubmitting(true);
+      try {
+        const response = await fetch("/api/submit-order", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            name: formData.name,
+            phone: formData.phone,
+            address: formData.address,
+            age: formData.age,
+            selectedPack,
+            price: selectedPrice,
+          }),
+        });
+
+        const data = await response.json();
+        
+        if (response.ok) {
+          setSubmitted(true);
+        } else {
+          setSubmitError(data.error || "Order complete nahi ho saka. Kripya dobara try karein.");
+        }
+      } catch (err) {
+        setSubmitError("Network problem. Kripya internet check karein aur dobara try karein.");
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
-
-  const selectedPrice = PRICING[selectedPack].price;
 
   if (submitted) {
     return (
@@ -329,13 +361,28 @@ export default function OrderForm() {
               </div>
             </div>
 
+            {/* Error Message */}
+            {submitError && (
+              <div
+                className="p-3 rounded-lg text-sm text-center font-medium"
+                style={{
+                  background: "rgba(122, 46, 46, 0.08)",
+                  border: "1px solid rgba(122, 46, 46, 0.2)",
+                  color: "var(--maroon-deep)",
+                }}
+              >
+                ⚠️ {submitError}
+              </div>
+            )}
+
             {/* Submit */}
             <button
               type="submit"
-              className="btn-primary w-full !py-4 !text-lg animate-pulse-glow"
+              disabled={isSubmitting}
+              className={`btn-primary w-full !py-4 !text-lg ${isSubmitting ? "opacity-70 cursor-not-allowed" : "animate-pulse-glow"}`}
               id="order-submit-cta"
             >
-              CONFIRM MY ORDER — ₹{selectedPrice.toLocaleString("en-IN")}
+              {isSubmitting ? "PROCESSING..." : `CONFIRM MY ORDER — ₹${selectedPrice.toLocaleString("en-IN")}`}
             </button>
 
             <div className="flex flex-wrap gap-3 justify-center text-xs" style={{ color: "var(--warm-gray)" }}>
