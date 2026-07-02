@@ -36,6 +36,7 @@ export default function WellnessFormula() {
                 width={350}
                 height={420}
                 className="drop-shadow-xl"
+                style={{ height: "auto" }}
               />
             </div>
           </ScrollReveal>

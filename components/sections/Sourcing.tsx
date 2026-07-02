@@ -36,6 +36,7 @@ export default function Sourcing() {
           src="/images/himalayan-landscape.png"
           alt="Himalayan mountains — source of Shilajit"
           fill
+          sizes="100vw"
           className="object-cover"
         />
         <div

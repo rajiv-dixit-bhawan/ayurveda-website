@@ -151,6 +151,7 @@ export default function Hero() {
                   width={400}
                   height={500}
                   className="relative z-10 drop-shadow-2xl"
+                  style={{ height: "auto" }}
                   priority
                 />
               </div>
