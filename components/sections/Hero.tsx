@@ -3,9 +3,11 @@
 import Image from "next/image";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { StaggerContainer } from "@/components/ui/AnimatedCounter";
-import { getWhatsAppUrl } from "@/lib/constants";
+import { getWhatsAppUrl, PRICING } from "@/lib/constants";
+import { useCurrency } from "@/components/CurrencyContext";
 
 export default function Hero() {
+  const { formatPrice } = useCurrency();
   return (
     <section
       id="hero"
@@ -69,10 +71,10 @@ export default function Hero() {
                   className="text-lg line-through"
                   style={{ color: "var(--warm-gray)" }}
                 >
-                  MRP ₹3,490
+                  MRP {formatPrice(PRICING.mrp, PRICING.usdMrp)}
                 </span>
                 <span className="font-heading text-4xl md:text-5xl font-bold text-shimmer">
-                  ₹2,490
+                  {formatPrice(PRICING.single.price, PRICING.single.usdPrice)}
                 </span>
                 <span
                   className="text-sm font-semibold px-3 py-1 rounded-full"
@@ -81,7 +83,7 @@ export default function Hero() {
                     color: "var(--white)",
                   }}
                 >
-                  Save ₹1,000
+                  Save {formatPrice(PRICING.single.savings, PRICING.single.usdSavings)}
                 </span>
               </div>
               <p

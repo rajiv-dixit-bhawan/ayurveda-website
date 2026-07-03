@@ -3,6 +3,7 @@
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { StaggerContainer } from "@/components/ui/AnimatedCounter";
 import { PRICING } from "@/lib/constants";
+import { useCurrency } from "@/components/CurrencyContext";
 
 const packs = [
   { key: "single" as const, highlight: false },
@@ -11,6 +12,8 @@ const packs = [
 ];
 
 export default function PackPricing() {
+  const { formatPrice } = useCurrency();
+
   return (
     <section
       id="pricing"
@@ -92,13 +95,13 @@ export default function PackPricing() {
                     className="font-heading text-3xl md:text-4xl font-bold"
                     style={{ color: highlight ? "var(--gold-primary)" : "var(--charcoal)" }}
                   >
-                    ₹{pack.price.toLocaleString("en-IN")}
+                    {formatPrice(pack.price, (pack as any).usdPrice)}
                   </span>
                 </div>
 
                 {key !== "single" && (
                   <p className="text-sm mb-2" style={{ color: "var(--warm-gray)" }}>
-                    ₹{pack.perMonth.toLocaleString("en-IN")}/month
+                    {formatPrice(pack.perMonth, (pack as any).usdPerMonth)}/month
                   </p>
                 )}
 
@@ -109,7 +112,7 @@ export default function PackPricing() {
                     color: "var(--forest-green)",
                   }}
                 >
-                  Save ₹{pack.savings.toLocaleString("en-IN")}
+                  Save {formatPrice(pack.savings, (pack as any).usdSavings)}
                 </p>
 
                 {/* Features */}

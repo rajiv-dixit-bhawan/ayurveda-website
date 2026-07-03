@@ -4,7 +4,7 @@ import nodemailer from "nodemailer";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, phone, address, age, selectedPack, price } = body;
+    const { name, phone, address, age, selectedPack, price, currency = "INR" } = body;
 
     // Validate fields
     if (!name || !phone || !address || !age || !selectedPack || !price) {
@@ -55,7 +55,7 @@ export async function POST(request: Request) {
     const mailOptions = {
       from: `"RD Ayurveda Orders" <${smtpUser}>`,
       to: "rajivdixitayurveda2026@gmail.com",
-      subject: `🚨 NEW ORDER RECEIVED: ${name} (₹${price})`,
+      subject: `🚨 NEW ORDER RECEIVED: ${name} (${currency === "USD" ? "$" : "₹"}${price})`,
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.6; max-width: 600px; margin: 0 auto; border: 1px solid #C97B2E; border-radius: 12px; padding: 24px; background: #FBF6EE;">
           <h2 style="color: #2F4F3A; border-bottom: 2px solid #C97B2E; padding-bottom: 10px; margin-top: 0;">
@@ -92,7 +92,7 @@ export async function POST(request: Request) {
             <tr>
               <td style="padding: 10px 0; font-weight: bold; color: #1A1A1A; border-bottom: 1px solid #E6DBC6;">Price (COD):</td>
               <td style="padding: 10px 0; font-weight: bold; color: #2F4F3A; font-size: 18px; border-bottom: 1px solid #E6DBC6;">
-                ₹${price.toLocaleString("en-IN")}
+                ${currency === "USD" ? "$" : "₹"}${price.toLocaleString("en-IN")}
               </td>
             </tr>
           </table>

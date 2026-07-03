@@ -3,6 +3,7 @@
 import { useState, FormEvent } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import { PRICING } from "@/lib/constants";
+import { useCurrency } from "@/components/CurrencyContext";
 
 type PackKey = "single" | "three" | "six";
 
@@ -18,6 +19,7 @@ export default function OrderForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const { currency, formatPrice } = useCurrency();
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -30,6 +32,7 @@ export default function OrderForm() {
   };
 
   const selectedPrice = PRICING[selectedPack].price;
+  const selectedUsdPrice = PRICING[selectedPack].usdPrice;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -49,7 +52,8 @@ export default function OrderForm() {
             address: formData.address,
             age: formData.age,
             selectedPack,
-            price: selectedPrice,
+            price: currency === "USD" ? selectedUsdPrice : selectedPrice,
+            currency,
           }),
         });
 
@@ -341,7 +345,7 @@ export default function OrderForm() {
                       </div>
                       <div className="flex-1">
                         <span className="text-sm font-semibold">
-                          {pack.label} — ₹{pack.price.toLocaleString("en-IN")}
+                          {pack.label} — {formatPrice(pack.price, pack.usdPrice)}
                         </span>
                         {key === "three" && (
                           <span
@@ -382,7 +386,7 @@ export default function OrderForm() {
               className={`btn-primary w-full !py-4 !text-lg ${isSubmitting ? "opacity-70 cursor-not-allowed" : "animate-pulse-glow"}`}
               id="order-submit-cta"
             >
-              {isSubmitting ? "PROCESSING..." : `CONFIRM MY ORDER — ₹${selectedPrice.toLocaleString("en-IN")}`}
+              {isSubmitting ? "PROCESSING..." : `CONFIRM MY ORDER — ${formatPrice(selectedPrice, selectedUsdPrice)}`}
             </button>
 
             <div className="flex flex-wrap gap-3 justify-center text-xs" style={{ color: "var(--warm-gray)" }}>

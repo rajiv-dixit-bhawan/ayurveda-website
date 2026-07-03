@@ -1,9 +1,11 @@
 "use client";
 
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import { getWhatsAppUrl } from "@/lib/constants";
+import { getWhatsAppUrl, PRICING } from "@/lib/constants";
+import { useCurrency } from "@/components/CurrencyContext";
 
 export default function FinalCTA() {
+  const { formatPrice } = useCurrency();
   return (
     <section
       id="final-cta"
@@ -25,13 +27,13 @@ export default function FinalCTA() {
               className="text-lg line-through"
               style={{ color: "rgba(255,255,255,0.5)" }}
             >
-              ₹3,490
+              {formatPrice(PRICING.mrp, PRICING.usdMrp)}
             </span>
             <span
               className="font-heading text-4xl md:text-5xl font-bold"
               style={{ color: "var(--gold-shimmer)" }}
             >
-              ₹2,490
+              {formatPrice(PRICING.single.price, PRICING.single.usdPrice)}
             </span>
             <span
               className="text-sm font-semibold px-3 py-1 rounded-full"
@@ -40,7 +42,7 @@ export default function FinalCTA() {
                 color: "var(--gold-shimmer)",
               }}
             >
-              Save ₹1,000
+              Save {formatPrice(PRICING.single.savings, PRICING.single.usdSavings)}
             </span>
           </div>
           <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.6)" }}>
