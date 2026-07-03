@@ -72,8 +72,6 @@ export default function Header() {
             onClick={() => setCurrency(currency === "INR" ? "USD" : "INR")}
             className="flex items-center justify-center w-8 h-8 rounded-full border transition-colors hover:bg-black/5"
             style={{ 
-              borderColor: "var(--gold-primary)", 
-              color: "var(--gold-primary)",
               background: currency === "USD" ? "var(--forest-light)" : "transparent",
               color: currency === "USD" ? "var(--white)" : "var(--gold-primary)",
               borderColor: currency === "USD" ? "var(--forest-light)" : "var(--gold-primary)",
